@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global News 24/7</title>
+
+<style>
+/* GLOBAL DESIGN */
+:root{
+  --bg:#111;
+  --muted:#c6c6c6;
+  --accent1:#ff4d4d;   
+  --accent2:#ff9a3c;
+  --card:#1e1e1e;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,Arial;
+}
+body{
+  background:var(--bg);
+  color:var(--muted);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+        line-height:1.5;
+}
+
+/* HEADER */
+/* HEADER NEW STYLE */
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:72px;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(10px);
+  z-index:2000;
+}
+
+.container{
+  max-width:1180px;
+  margin:auto;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo img{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  object-fit:cover;
+  transition:0.4s ease;
+}
+.logo img:hover{
+  transform:rotate(10deg) scale(1.05);
+}
+.logo-text{
+  color:var(--accent1);
+  font-weight:800;
+  font-size:1.3rem;
+}
+
+/* Desktop nav */
+.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+.nav-menu ul{
+  display:flex;
+  gap:22px;
+  list-style:none;
+}
+.nav-menu a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+}
+.nav-menu a:hover{
+  color:var(--accent1);
+}
+
+.btn {
+  background: linear-gradient(45deg, #00c3ff, #0047ff);
+  color:#fff;
+  padding:9px 16px;
+  border-radius:26px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+
+.auth-button{
+  color:white;
+  padding:8px 15px;
+  background:rgba(255,255,255,0.1);
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  cursor:pointer;
+}
+.burger{
+  width:34px;
+  height:22px;
+  position:relative;
+}
+.burger span{
+  position:absolute;
+  left:0;right:0;
+  height:3px;
+  background:#fff;
+  border-radius:3px;
+  transition:0.25s;
+}
+.burger span:nth-child(1){top:0;}
+.burger span:nth-child(2){top:9px;}
+.burger span:nth-child(3){top:18px;}
+
+#nav-toggle{display:none;}
+
+/* MOBILE NAV */
+.mobile-nav{
+  position:fixed;
+  inset:72px 0 0 0;
+  background:rgba(0,0,0,0.95);
+  backdrop-filter:blur(6px);
+  transform:translateY(-6%);
+  opacity:0;
+  pointer-events:none;
+  transition:all .28s ease;
+  padding:28px;
+  z-index:1500;
+}
+#nav-toggle:checked + .mobile-nav{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+.mobile-nav ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.mobile-nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  font-size:1.1rem;
+}
+
+.mobile-actions{
+  margin-top:20px;
+  display:flex;
+  gap:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .nav-menu{
+    display:none;
+  }
+  .hamburger{
+    display:flex;
+  }
+}
+
+/* HERO */
+.hero{
+  height:90vh;position:relative;margin-top:72px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e') center/cover no-repeat;
+  filter:brightness(0.5);
+}
+.hero-content{
+  position:relative;z-index:10;top:50%;transform:translateY(-50%);
+  text-align:left;padding:40px;
+}
+.hero h1{font-size:48px;color:white;}
+.hero p{max-width:500px;font-size:18px;margin-top:10px;}
+/* HERO POP-UP ANIMATION */
+/* HERO POP-UP ANIMATION (4s ease) */
+.hero-pop {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroPop 4s ease forwards; /* changed to 4s */
+  animation-delay: 0.3s;
+}
+
+@keyframes heroPop {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+
+
+
+
+
+/* BREAKING NEWS */
+.breaking-ticker{
+  margin-top:-60px;background:black;padding:12px 0;overflow:hidden;
+  white-space:nowrap;border-top:2px solid var(--accent1);
+  border-bottom:2px solid var(--accent1);
+}
+.breaking-ticker span{
+  display:inline-block;padding-left:100%;
+  animation:scrollx 18s linear infinite;color:white;font-size:18px;font-weight:700;
+}
+@keyframes scrollx{
+  0%{transform:translateX(0)}100%{transform:translateX(-100%)}
+}
+
+/* CATEGORIES SCROLLER */
+.Top-categories{
+  text-align:center;padding:80px 20px;overflow:hidden;
+  background:radial-gradient(circle at top, rgb(152,203,216),#000);
+}
+.dual-heading{
+  font-size:38px;font-weight:900;text-transform:uppercase;letter-spacing:3px;
+  margin:0 auto 28px;max-width:1100px;
+  background:linear-gradient(90deg,#85bfd6,#18eb89);
+  -webkit-background-clip:text;color:transparent;text-align:left;padding-left:20px;
+  background-clip: text;
+}
+.categories-scroll{
+  display:flex;gap:30px;padding:12px 20px;width:max-content;
+  animation:scrollcategories 60s linear infinite;
+}
+@keyframes scrollcategories{
+  0%{transform:translateX(0)}100%{transform:translateX(-50%)}
+}
+.categories-card{
+  min-width:300px;height:200px;border-radius:20px;overflow:hidden;
+  position:relative;flex-shrink:0;
+  box-shadow:0 5px 15px rgba(255,255,255,0.2);
+  transition:.5s;
+}
+.categories-card img{
+  width:100%;height:100%;object-fit:cover;filter:brightness(0.8);
+  transition:.4s;
+}
+.categories-card:hover img{transform:scale(1.06)}
+.card-title{
+  position:absolute;bottom:10px;width:100%;text-align:center;
+  font-weight:700;font-size:1.4rem;color:#3cc4e6;
+  text-shadow:2px 2px 5px #000;
+}
+
+/* LIVE NEWS VIDEO SECTION – FIXED */
+.about-livenews{
+  position:relative;width:100%;height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:flex-start;color:white;
+}
+.about-livenews video{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:cover;filter:brightness(0.8);z-index:-2;
+}
+.about-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(58,57,57,0.8),transparent);
+  z-index:-1;
+}
+.about-content{
+  max-width:600px;padding:60px;animation:fadeIn 3s ease forwards;
+}
+.about-content p{
+  font-size:1.2rem;line-height:1.8;color:#f0f0f0;
+  text-shadow:1px 1px 4px #000;
+}
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateX(-50px);}
+  100%{opacity:1;transform:translateX(0);}
+}
+
+/* LATEST NEWS */
+.latest-news{padding:60px 20px;}
+.latest-news h2{font-size:36px;color:var(--accent1);margin-bottom:25px;}
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.news-card{
+  background:#1d1d1d;border-radius:16px;overflow:hidden;transition:.3s;
+}
+.news-card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(255,89,89,0.4);}
+.news-card img{width:100%;height:180px;object-fit:cover;}
+.news-card h3{color:white;padding:12px;font-size:20px;}
+.news-card p{padding:0 12px 16px;font-size:15px;}
+
+
+
+/* FOOTER */
+footer{
+  background:#0d0d0d;padding:40px;color:#ccc;
+}
+.footer-grid{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:30px;
+}
+footer h3{color:white;font-size:22px;margin-bottom:14px;}
+footer li{list-style:none;padding:6px 0;font-size:16px;}
+footer li:hover{color:var(--accent1);cursor:pointer;}
+
+@media(max-width:780px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="https://cdn2.vectorstock.com/i/1000x1000/60/21/world-and-global-news-concept-emblem-of-blue-vector-24496021.jpg" alt="">
+      <div class="logo-text">Global News</div>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#world">World</a></li>
+        <li><a href="#politics">Politics</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a href="#tech">Tech</a></li>
+      </ul>
+
+      <a class="btn" href="#contact">Book Now</a>
+      <label for="auth-toggle" class="auth-button">Login</label>
+    </nav>
+
+    <!-- MOBILE HAMBURGER -->
+    <label class="hamburger" for="nav-toggle">
+      <div class="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </label>
+
+  </div>
+
+  <!-- MOBILE NAV -->
+  <input type="checkbox" id="nav-toggle">
+  <div class="mobile-nav">
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#world">World</a></li>
+      <li><a href="#politics">Politics</a></li>
+      <li><a href="#sports">Sports</a></li>
+      <li><a href="#tech">Tech</a></li>
+    </ul>
+
+    <div class="mobile-actions">
+      <a class="btn" href="#contact">Book Now</a>
+      <label for="auth-toggle" class="auth-button">Login</label>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content hero-pop">
+    <h1>24/7 Trusted Breaking News</h1>
+    <p>Your source for global updates, live coverage, politics, sports, technology & unbiased journalism.</p>
+    <a href="#latest" class="hero-btn">Read Latest News</a>
+  </div>
+
+
+</section>
+
+<!-- BREAKING NEWS -->
+<div class="breaking-ticker">
+  <span>Breaking News: Global Summit Begins Today — Sports: India Wins Series — Tech: AI Revolution 2025 — Weather: Heavy Rain Tomorrow</span>
+</div>
+
+<!-- CATEGORIES -->
+<section class="Top-categories">
+  <h2 class="dual-heading">Top Categories</h2>
+  <div class="categories-scroll">
+    
+    <div class="categories-card">
+      <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef">
+      <div class="card-title">World</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e">
+      <div class="card-title">Politics</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+      <div class="card-title">Sports</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f">
+      <div class="card-title">Technology</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe">
+      <div class="card-title">Business</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://th.bing.com/th/id/OIP.oqi-g1vZzkpsVsLFieDM5wHaEK?w=308&h=180">
+      <div class="card-title">Cinema</div>
+    </div>
+
+    <div class="categories-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.vggFhcDaZAZ0BLI1MKgUzgHaD-">
+      <div class="card-title">Nature</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIVE VIDEO SECTION (fixed) -->
+<section class="about-livenews">
+  <video autoplay muted loop playsinline>
+    <source src="https://videos.pexels.com/video-files/856205/856205-hd_1920_1080_25fps.mp4">
+  </video>
+
+  <div class="about-overlay"></div>
+
+  <div class="about-content">
+    <h2 class="dual-heading">Live Coverage</h2>
+    <p>
+      Watch latest events, press conferences, debates & breaking situations as they happen — streamed live 24/7.News is information about current events. This may be provided through many different media: word of mouth, printing, postal systems, broadcasting, electronic communication, or through the testimony of observers and witnesses to events. News is sometimes called "hard news" to differentiate it from soft media.
+    </p>
+  </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section class="latest-news">
+  <h2>Latest Headlines</h2>
+
+  <div class="news-grid">
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c">
+      <h3>Global Market Hits Record High</h3>
+      <p>International stock exchanges show strong growth as trade tensions ease.</p>
+    </div>
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee">
+      <h3>Sports: Big Clash Scheduled</h3>
+      <p>The world waits for the biggest match of the season happening tomorrow.</p>
+    </div>
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa">
+      <h3>Technology Update: AI Everywhere</h3>
+      <p>Robotics and AI adoption increases rapidly in daily life.</p>
+    </div>
+
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e">
+      <h3>Weather Alert: Storm Incoming</h3>
+      <p>Meteorologists warn of flash floods & heavy rainfall. </p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+
+    <div>
+      <h3>News Sections</h3>
+      <ul>
+        <li>World News</li>
+        <li>Politics</li>
+        <li>Sports</li>
+        <li>Technology</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Company</h3>
+      <ul>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li>Privacy</li>
+        <li>Terms</li>
+        <li>Cookie Policy</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Follow</h3>
+      <ul>
+        <li>Instagram</li>
+        <li>YouTube</li>
+        <li>Twitter</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
+apps-fileview.texmex_20251104.05_p0
+demo.html
+Displaying demo.html.
